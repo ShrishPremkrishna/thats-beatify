@@ -254,7 +254,7 @@ export const PostComposer = ({ onPost, placeholder = "What's on your mind? Share
 
       // TODO: Replace with your Railway backend URL after deployment
       // Example: https://your-project-name.railway.app/analyze-audio
-      const response = await fetch('http://localhost:8000/analyze-audio', {
+      const response = await fetch('https://thats-beatify.onrender.com/analyze-audio', {
         method: 'POST',
         body: formData,
       });
