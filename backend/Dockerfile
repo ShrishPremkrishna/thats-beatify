@@ -1,6 +1,6 @@
 FROM python:3.11-slim
 
-# Install system dependencies required for librosa
+# Install only essential system dependencies for librosa
 RUN apt-get update && apt-get install -y \
     build-essential \
     libffi-dev \
@@ -15,26 +15,7 @@ RUN apt-get update && apt-get install -y \
     libblas-dev \
     liblapack-dev \
     libatlas-base-dev \
-    libhdf5-dev \
-    libhdf5-serial-dev \
-    libhdf5-103 \
-    libqtgui4 \
-    libqtwebkit4 \
-    libqt4-test \
-    python3-pyqt5 \
-    libgstreamer1.0-0 \
-    gstreamer1.0-plugins-base \
-    gstreamer1.0-plugins-good \
-    gstreamer1.0-plugins-bad \
-    gstreamer1.0-plugins-ugly \
-    gstreamer1.0-libav \
-    gstreamer1.0-tools \
-    gstreamer1.0-x \
-    gstreamer1.0-alsa \
-    gstreamer1.0-gl \
-    gstreamer1.0-gtk3 \
-    gstreamer1.0-qt5 \
-    gstreamer1.0-pulseaudio \
+    curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Set working directory
