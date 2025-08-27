@@ -1,22 +1,7 @@
-FROM python:3.11-slim
+FROM python:3.11
 
-# Install only essential system dependencies for librosa
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    libffi-dev \
-    libsndfile1 \
-    libasound2-dev \
-    portaudio19-dev \
-    python3-dev \
-    gcc \
-    g++ \
-    make \
-    cmake \
-    libblas-dev \
-    liblapack-dev \
-    libatlas-base-dev \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+# Only install curl for health checks
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
 
 # Set working directory
 WORKDIR /app
@@ -24,7 +9,7 @@ WORKDIR /app
 # Copy requirements first for better caching
 COPY requirements.txt .
 
-# Install Python dependencies
+# Install Python dependencies (pip will handle system libs via wheels)
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application code
